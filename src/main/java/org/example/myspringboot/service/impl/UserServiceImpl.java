@@ -23,8 +23,20 @@ public class UserServiceImpl implements UserService {
     @Override
     public void insertUser(User user) {
         try {
-            if (user == null || user.getPassword() == null || user.getPassword().trim().isEmpty()) {
-                throw new IllegalArgumentException("用户密码不能为空！");
+            if (user == null) {
+                throw new IllegalArgumentException("用户信息不能为空!");
+            }
+            if (user.getPassword() == null || user.getPassword().trim().isEmpty()) {
+                throw new IllegalArgumentException("用户密码不能为空!");
+            }
+            String userName = user.getUserName();
+            if (userName == null || userName.trim().isEmpty()) {
+                throw new IllegalArgumentException("用户名称不能为空!");
+            }
+            String validUserName = userName.trim();
+            User existingUser = userMapper.selectUserByUsername(validUserName);
+            if (existingUser != null) {
+                throw new RuntimeException("用户名【" + validUserName + "】已存在,无法重复新增");
             }
             // 设置加密密码
             String rawPassword = user.getPassword();
@@ -36,8 +48,10 @@ public class UserServiceImpl implements UserService {
             user.setStatus(1); // 默认状态为 1 启用
             user.setDeleted(0); // 默认删除状态为 0 未删除
             userMapper.insertUser(user);
+        } catch (IllegalArgumentException e) {
+            throw e;
         } catch (Exception e) {
-            throw new RuntimeException("新增用户失败：" + e.getMessage(), e);
+            throw new IllegalArgumentException("新增用户失败：" + e.getMessage(), e);
         }
     }
 }

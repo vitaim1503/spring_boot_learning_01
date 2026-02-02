@@ -5,7 +5,15 @@
 
 <mapper namespace="org.example.myspringboot.mapper.UserMapper">
     <insert id="insertUser">
-        insert into user(name,password,age,sex,email,phone,address,create_time,status,deleted,birthday) values
-            (#{name},#{password},#{age},#{sex},#{email},#{phone},#{address},#{createTime},#{status},#{deleted},#{birthday})
+        insert into user(user_name,password,age,sex,email,phone,address,create_time,status,deleted,birthday) values
+            (#{userName},#{password},#{age},#{sex},#{email},#{phone},#{address},#{createTime},#{status},#{deleted},#{birthday})
     </insert>
+
+
+
+    <select id="selectUserByUsername" parameterType="String">
+        SELECT id, user_name, password, create_time, status, deleted
+        FROM user
+        WHERE user_name = #{userName} AND deleted = 0  LIMIT 1
+    </select>
 </mapper>

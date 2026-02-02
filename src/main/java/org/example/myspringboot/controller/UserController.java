@@ -2,6 +2,7 @@ package org.example.myspringboot.controller;
 
 
 import jakarta.annotation.Resource;
+import org.example.myspringboot.common.Result;
 import org.example.myspringboot.pojo.User;
 import org.example.myspringboot.service.UserService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,8 +19,8 @@ public class UserController {
 
     // 新增用户
     @PostMapping("/insertUser")
-    public String insertUser(@RequestBody User user) {
+    public Result<Void> insertUser(@RequestBody User user) {
         userService.insertUser(user);
-        return "success";
+        return Result.success();
     }
 }
