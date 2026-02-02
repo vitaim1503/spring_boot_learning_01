@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.myspringboot.mapper.UserMapper">
+    <insert id="insertUser">
+        insert into user(name,password,age,sex,email,phone,address,create_time,status,deleted,birthday) values
+            (#{name},#{password},#{age},#{sex},#{email},#{phone},#{address},#{createTime},#{status},#{deleted},#{birthday})
+    </insert>
+</mapper>
