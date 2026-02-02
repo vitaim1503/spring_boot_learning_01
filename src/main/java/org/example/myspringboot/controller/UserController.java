@@ -5,10 +5,7 @@ import jakarta.annotation.Resource;
 import org.example.myspringboot.common.Result;
 import org.example.myspringboot.pojo.User;
 import org.example.myspringboot.service.UserService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
@@ -21,6 +18,13 @@ public class UserController {
     @PostMapping("/insertUser")
     public Result<Void> insertUser(@RequestBody User user) {
         userService.insertUser(user);
+        return Result.success();
+    }
+
+    // 删除用户
+    @DeleteMapping("/deleteUser/{id}")
+    public Result<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
         return Result.success();
     }
 }

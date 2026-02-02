@@ -2,11 +2,11 @@ package org.example.myspringboot.service.impl;
 
 import jakarta.annotation.Resource;
 import org.example.myspringboot.mapper.UserMapper;
+import org.example.myspringboot.module.user.constant.UserConstants;
 import org.example.myspringboot.pojo.User;
 import org.example.myspringboot.service.UserService;
 import org.example.myspringboot.util.date.DateUtil;
 import org.example.myspringboot.util.security.PasswordEncoderUtil;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
@@ -19,24 +19,23 @@ public class UserServiceImpl implements UserService {
     @Resource
     private PasswordEncoderUtil passwordEncoderUtil;
 
-
     @Override
     public void insertUser(User user) {
         try {
             if (user == null) {
-                throw new IllegalArgumentException("用户信息不能为空!");
+                throw new IllegalArgumentException(UserConstants.USER_INFO_NOT_NULL);
             }
             if (user.getPassword() == null || user.getPassword().trim().isEmpty()) {
-                throw new IllegalArgumentException("用户密码不能为空!");
+                throw new IllegalArgumentException(UserConstants.PASSWORD_NOT_NULL);
             }
             String userName = user.getUserName();
             if (userName == null || userName.trim().isEmpty()) {
-                throw new IllegalArgumentException("用户名称不能为空!");
+                throw new IllegalArgumentException(UserConstants.USER_NAME_NOT_NULL);
             }
             String validUserName = userName.trim();
             User existingUser = userMapper.selectUserByUsername(validUserName);
             if (existingUser != null) {
-                throw new RuntimeException("用户名【" + validUserName + "】已存在,无法重复新增");
+                throw new RuntimeException(UserConstants.USER_NAME_EXIST_PREFIX + validUserName + UserConstants.USER_NAME_EXIST_SUFFIX);
             }
             // 设置加密密码
             String rawPassword = user.getPassword();
@@ -45,13 +44,29 @@ public class UserServiceImpl implements UserService {
             // 设置创建时间
             String currentTime = DateUtil.getCurrentTimeStr();
             user.setCreateTime(currentTime);
-            user.setStatus(1); // 默认状态为 1 启用
-            user.setDeleted(0); // 默认删除状态为 0 未删除
             userMapper.insertUser(user);
         } catch (IllegalArgumentException e) {
             throw e;
         } catch (Exception e) {
-            throw new IllegalArgumentException("新增用户失败：" + e.getMessage(), e);
+            throw new IllegalArgumentException(UserConstants.ADD_USER_FAILED + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        try {
+            if (id == null || id <= 0) {
+                throw new IllegalArgumentException(UserConstants.INVALID_USER_ID);
+            }
+            User user = userMapper.selectUserById(id);
+            if (user == null) {
+                throw new IllegalArgumentException(UserConstants.USER_NOT_EXIST);
+            }
+            userMapper.deleteUser(id);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalArgumentException(UserConstants.DELETE_USER_FAILED + e.getMessage(), e);
         }
     }
 }

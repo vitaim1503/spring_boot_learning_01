@@ -5,15 +5,29 @@
 
 <mapper namespace="org.example.myspringboot.mapper.UserMapper">
     <insert id="insertUser">
-        insert into user(user_name,password,age,sex,email,phone,address,create_time,status,deleted,birthday) values
-            (#{userName},#{password},#{age},#{sex},#{email},#{phone},#{address},#{createTime},#{status},#{deleted},#{birthday})
+        insert into user(user_name, password, age, sex, email, phone, address, create_time, status, deleted, birthday)
+        values (#{userName}, #{password}, #{age}, #{sex}, #{email}, #{phone}, #{address}, #{createTime}, #{status},
+                #{deleted}, #{birthday})
     </insert>
 
+    <delete id="deleteUser" parameterType="java.lang.Long">
+        delete
+        from user
+        where id = #{id}
+    </delete>
 
 
-    <select id="selectUserByUsername" parameterType="String">
+    <select id="selectUserByUsername" parameterType="String" resultType="org.example.myspringboot.pojo.User">
         SELECT id, user_name, password, create_time, status, deleted
         FROM user
-        WHERE user_name = #{userName} AND deleted = 0  LIMIT 1
+        WHERE user_name = #{userName}
+          AND deleted = 0 LIMIT 1
+    </select>
+
+    <select id="selectUserById"  resultType="org.example.myspringboot.pojo.User">
+        SELECT id, user_name, password, create_time, status, deleted
+        FROM user
+        WHERE id = #{id}
+          AND deleted = 0
     </select>
 </mapper>
