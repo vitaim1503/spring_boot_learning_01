@@ -30,11 +30,9 @@ public class UserServiceImpl implements UserService {
             String rawPassword = user.getPassword();
             String encodedPassword = passwordEncoderUtil.encodePassword(rawPassword);
             user.setPassword(encodedPassword);
-
             // 设置创建时间
             String currentTime = DateUtil.getCurrentTimeStr();
             user.setCreateTime(currentTime);
-
             user.setStatus(1); // 默认状态为 1 启用
             user.setDeleted(0); // 默认删除状态为 0 未删除
             userMapper.insertUser(user);
