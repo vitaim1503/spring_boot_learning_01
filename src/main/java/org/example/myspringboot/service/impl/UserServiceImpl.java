@@ -1,6 +1,11 @@
 package org.example.myspringboot.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import jakarta.annotation.Resource;
+import org.apache.ibatis.annotations.Param;
+import org.example.myspringboot.dto.UserPageQueryDTO;
 import org.example.myspringboot.mapper.UserMapper;
 import org.example.myspringboot.module.user.constant.UserConstants;
 import org.example.myspringboot.pojo.User;
@@ -80,6 +85,11 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    /**
+     * 用户修改
+     *
+     * @param user 用户信息
+     */
     @Override
     public void updateUserSelective(User user) {
         try {
@@ -106,4 +116,45 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+
+    @Override
+    public IPage<User> queryUserPageByMP(UserPageQueryDTO queryDTO) {
+        try {
+
+            Integer pageNum = queryDTO.getPageNum();
+            Integer pageSize = queryDTO.getPageSize();
+            String userName = queryDTO.getUserName();
+            Integer age = queryDTO.getAge();
+            Integer status = queryDTO.getStatus();
+            Integer deleted = queryDTO.getDeleted();
+
+            if (pageNum == null || pageNum <= 10) {
+                pageNum = 1; // 默认第一页
+            }
+            if (pageSize == null || pageSize <= 0 || pageSize > 100) {
+                pageSize = 10; // 默认每页10条,最大显示100条
+            }
+            Page<User> page = new Page<>(pageNum, pageSize);
+
+            LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+
+            if (userName != null && !userName.trim().isEmpty()) {
+                lambdaQueryWrapper.like(User::getUserName, userName.trim());
+            }
+            if (age != null && age > 0) {
+                lambdaQueryWrapper.eq(User::getAge, age);
+            }
+            if (status != null) {
+                lambdaQueryWrapper.eq(User::getStatus, status);
+            }
+            if (deleted != null) {
+                lambdaQueryWrapper.eq(User::getDeleted, deleted);
+            }
+            return userMapper.selectPage(page, lambdaQueryWrapper);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalArgumentException(UserConstants.QUERY_USER_PAGE_FAILED + e.getMessage(), e);
+        }
+    }
 }

@@ -1,8 +1,10 @@
 package org.example.myspringboot.controller;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import jakarta.annotation.Resource;
 import org.example.myspringboot.common.Result;
+import org.example.myspringboot.dto.UserPageQueryDTO;
 import org.example.myspringboot.pojo.User;
 import org.example.myspringboot.service.UserService;
 import org.springframework.web.bind.annotation.*;
@@ -32,5 +34,11 @@ public class UserController {
     public Result<Void> updateUser(@RequestBody User user) {
         userService.updateUserSelective(user);
         return Result.success();
+    }
+
+    // 分页查询
+    @PostMapping("/page")
+    public IPage<User> queryUserPageByMP(@RequestBody UserPageQueryDTO queryDTO) {
+        return userService.queryUserPageByMP(queryDTO);
     }
 }

@@ -1,10 +1,12 @@
 package org.example.myspringboot.mapper;
 
-import org.apache.ibatis.annotations.Lang;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Param;
 import org.example.myspringboot.pojo.User;
+import org.springframework.stereotype.Repository;
 
-public interface UserMapper {
+@Repository
+public interface UserMapper  extends BaseMapper<User> {
 
     // 新增
     void insertUser(User user);
