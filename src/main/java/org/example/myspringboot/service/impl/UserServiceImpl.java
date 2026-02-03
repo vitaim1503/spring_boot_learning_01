@@ -19,6 +19,11 @@ public class UserServiceImpl implements UserService {
     @Resource
     private PasswordEncoderUtil passwordEncoderUtil;
 
+    /**
+     * 新增用户
+     *
+     * @param user 用户信息
+     */
     @Override
     public void insertUser(User user) {
         try {
@@ -52,6 +57,11 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    /**
+     * 用户删除
+     *
+     * @param id 用户id
+     */
     @Override
     public void deleteUser(Long id) {
         try {
@@ -69,4 +79,29 @@ public class UserServiceImpl implements UserService {
             throw new IllegalArgumentException(UserConstants.DELETE_USER_FAILED + e.getMessage(), e);
         }
     }
+
+    @Override
+    public void updateUserSelective(User user) {
+        try {
+            if (user == null) {
+                throw new IllegalArgumentException(UserConstants.USER_INFO_NOT_NULL);
+            }
+            Integer id = user.getId();
+            if (id == null || id <= 0) {
+                throw new IllegalArgumentException(UserConstants.INVALID_USER_ID);
+            }
+            String userName = user.getUserName();
+            String validUserName = userName.trim();
+            User existingUser = userMapper.selectUserByUsername(validUserName);
+            if (existingUser != null) {
+                throw new RuntimeException(UserConstants.USER_NAME_EXIST_PREFIX + validUserName + UserConstants.USER_NAME_EXIST_UPDATE_SUFFIX);
+            }
+            userMapper.updateUserSelective(user);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalArgumentException(UserConstants.UPDATE_USER_FAILED + e.getMessage(), e);
+        }
+    }
+
 }

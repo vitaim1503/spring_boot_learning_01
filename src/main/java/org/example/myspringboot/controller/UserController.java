@@ -27,4 +27,11 @@ public class UserController {
         userService.deleteUser(id);
         return Result.success();
     }
+
+    // 修改用户
+    @PutMapping("/updateUser")
+    public Result<Void> updateUser(@RequestBody User user) {
+        userService.updateUserSelective(user);
+        return Result.success();
+    }
 }

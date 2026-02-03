@@ -17,4 +17,7 @@ public interface UserMapper {
 
     // 根据 用户名称 查询用户
     User selectUserByUsername(@Param("userName") String userName);
+
+    // 按需修改
+    void updateUserSelective(@Param("user") User user);
 }

@@ -24,10 +24,38 @@
           AND deleted = 0 LIMIT 1
     </select>
 
-    <select id="selectUserById"  resultType="org.example.myspringboot.pojo.User">
+    <select id="selectUserById" resultType="org.example.myspringboot.pojo.User">
         SELECT id, user_name, password, create_time, status, deleted
         FROM user
         WHERE id = #{id}
           AND deleted = 0
     </select>
+
+
+    <update id="updateUserSelective">
+        UPDATE `user`
+        SET
+        <if test="user.userName != null and user.userName.trim() != ''">
+            user_name = #{user.userName},
+        </if>
+        <if test="user.age != null">
+            age = #{user.age},
+        </if>
+        <if test="user.sex != null">
+            sex = #{user.sex},
+        </if>
+        <if test="user.email != null and user.email.trim() != ''">
+            email = #{user.email},
+        </if>
+        <if test="user.phone != null and user.phone.trim() != ''">
+            phone = #{user.phone},
+        </if>
+        <if test="user.address != null and user.address.trim() != ''">
+            address = #{user.address},
+        </if>
+        <if test="user.birthday != null">
+            birthday = #{user.birthday}
+        </if>
+        WHERE id = #{user.id}
+    </update>
 </mapper>
