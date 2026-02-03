@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
                 throw new IllegalArgumentException(UserConstants.USER_NAME_NOT_NULL);
             }
             String validUserName = userName.trim();
-            User existingUser = userMapper.selectUserByUsername(validUserName);
+            User existingUser = userMapper.selectUserByUsername(validUserName, user.getId());
             if (existingUser != null) {
                 throw new RuntimeException(UserConstants.USER_NAME_EXIST_PREFIX + validUserName + UserConstants.USER_NAME_EXIST_SUFFIX);
             }
@@ -91,10 +91,12 @@ public class UserServiceImpl implements UserService {
                 throw new IllegalArgumentException(UserConstants.INVALID_USER_ID);
             }
             String userName = user.getUserName();
-            String validUserName = userName.trim();
-            User existingUser = userMapper.selectUserByUsername(validUserName);
-            if (existingUser != null) {
-                throw new RuntimeException(UserConstants.USER_NAME_EXIST_PREFIX + validUserName + UserConstants.USER_NAME_EXIST_UPDATE_SUFFIX);
+            if (userName != null) {
+                String validUserName = userName.trim();
+                User existingUser = userMapper.selectUserByUsername(validUserName, user.getId());
+                if (existingUser != null) {
+                    throw new RuntimeException(UserConstants.USER_NAME_EXIST_PREFIX + validUserName + UserConstants.USER_NAME_EXIST_UPDATE_SUFFIX);
+                }
             }
             userMapper.updateUserSelective(user);
         } catch (IllegalArgumentException e) {

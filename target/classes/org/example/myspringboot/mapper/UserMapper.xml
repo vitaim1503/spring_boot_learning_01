@@ -5,57 +5,64 @@
 
 <mapper namespace="org.example.myspringboot.mapper.UserMapper">
     <insert id="insertUser">
-        insert into user(user_name, password, age, sex, email, phone, address, create_time, status, deleted, birthday)
+        insert into `user`(user_name, password, age, sex, email, phone, address, create_time, status, deleted, birthday)
         values (#{userName}, #{password}, #{age}, #{sex}, #{email}, #{phone}, #{address}, #{createTime}, #{status},
                 #{deleted}, #{birthday})
     </insert>
 
-    <delete id="deleteUser" parameterType="java.lang.Long">
+    <delete id="deleteUser">
         delete
-        from user
+        from `user`
         where id = #{id}
     </delete>
 
-
-    <select id="selectUserByUsername" parameterType="String" resultType="org.example.myspringboot.pojo.User">
+    <select id="selectUserByUsername" resultType="org.example.myspringboot.pojo.User">
         SELECT id, user_name, password, create_time, status, deleted
-        FROM user
+        FROM `user`
         WHERE user_name = #{userName}
+          AND id != #{userId}
           AND deleted = 0 LIMIT 1
     </select>
 
     <select id="selectUserById" resultType="org.example.myspringboot.pojo.User">
         SELECT id, user_name, password, create_time, status, deleted
-        FROM user
+        FROM `user`
         WHERE id = #{id}
           AND deleted = 0
     </select>
 
-
     <update id="updateUserSelective">
         UPDATE `user`
-        SET
-        <if test="user.userName != null and user.userName.trim() != ''">
-            user_name = #{user.userName},
-        </if>
-        <if test="user.age != null">
-            age = #{user.age},
-        </if>
-        <if test="user.sex != null">
-            sex = #{user.sex},
-        </if>
-        <if test="user.email != null and user.email.trim() != ''">
-            email = #{user.email},
-        </if>
-        <if test="user.phone != null and user.phone.trim() != ''">
-            phone = #{user.phone},
-        </if>
-        <if test="user.address != null and user.address.trim() != ''">
-            address = #{user.address},
-        </if>
-        <if test="user.birthday != null">
-            birthday = #{user.birthday}
-        </if>
+        <set>
+            <if test="user.userName != null and user.userName.trim() != ''">
+                user_name = #{user.userName},
+            </if>
+            <if test="user.age != null">
+                age = #{user.age},
+            </if>
+            <if test="user.sex != null">
+                sex = #{user.sex},
+            </if>
+            <if test="user.email != null and user.email.trim() != ''">
+                email = #{user.email},
+            </if>
+            <if test="user.phone != null and user.phone.trim() != ''">
+                phone = #{user.phone},
+            </if>
+            <if test="user.address != null and user.address.trim() != ''">
+                address = #{user.address},
+            </if>
+            <if test="user.birthday != null">
+                birthday = #{user.birthday},
+            </if>
+        </set>
         WHERE id = #{user.id}
     </update>
+
+    <select id="selectUserByPhone" resultType="org.example.myspringboot.pojo.User">
+        SELECT id, user_name, create_time, status, deleted
+        FROM `user`
+        WHERE phone = #{phone}
+          AND deleted = 0 LIMIT 1
+    </select>
 </mapper>

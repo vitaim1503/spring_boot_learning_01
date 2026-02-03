@@ -13,7 +13,6 @@ public class UserController {
     @Resource
     private UserService userService;
 
-
     // 新增用户
     @PostMapping("/insertUser")
     public Result<Void> insertUser(@RequestBody User user) {

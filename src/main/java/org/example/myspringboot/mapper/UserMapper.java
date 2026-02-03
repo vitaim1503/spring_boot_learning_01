@@ -16,8 +16,11 @@ public interface UserMapper {
     User selectUserById(Long id);
 
     // 根据 用户名称 查询用户
-    User selectUserByUsername(@Param("userName") String userName);
+    User selectUserByUsername(@Param("userName") String userName, @Param("userId") Integer userId);
 
     // 按需修改
     void updateUserSelective(@Param("user") User user);
+
+    // 根据 手机号码 查询用户
+    User selectUserByPhone(Integer phone);
 }
